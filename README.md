@@ -565,6 +565,18 @@ ralph "Fix all TypeScript errors" --max-iterations 10
 - [Original Ralph Wiggum technique by Geoffrey Huntley](https://ghuntley.com/ralph/)
 - [Ralph Orchestrator](https://github.com/mikeyobrien/ralph-orchestrator)
 
+## Example: Oil Data Pipeline
+
+This repository also contains a complete oil data pipeline implementation in the `src/` directory, built by Open Ralph Wiggum. It demonstrates:
+
+- **Backend API**: Node.js server with TradingEconomics integration
+- **Secure API key handling**: Environment variables, no frontend exposure
+- **Data normalization**: Unified format from external APIs
+- **Real-time updates**: Scheduled fetching and frontend polling
+- **Error handling**: Graceful fallbacks and offline mode
+
+See `BACKEND_README.md` for full architecture details.
+
 ## See Also
 
 Check out [OpenAgent](https://github.com/Th0rgal/openagent) — a dashboard for orchestrating AI agents with workspace management, real-time monitoring, and multi-agent workflows.

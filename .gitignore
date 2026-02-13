@@ -77,6 +77,10 @@ node_modules/
 .ralph/ralph-loop.state.json
 .ralph/ralph-opencode.config.json
 
+# Environment variables
+.env
+backend/.env
+
 # Build artifacts
 bin/*
 !bin/ralph.js
