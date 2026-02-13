@@ -20,10 +20,6 @@ ARCHITECTURE
 - Cache results locally (JSON or in-memory)
 - Expose a REST endpoint for the frontend
 
-UPDATE STRATEGY
-- Implement a scheduled update (e.g. every 30 or 60 seconds)
-- Frontend reads only from backend endpoint
-
 STEP PLAN
 Step 1 – Backend setup
 - Initialize a simple Node server
@@ -34,25 +30,36 @@ Step 2 – API integration
 - Fetch crude oil, production, and reserves data
 
 Step 3 – Data normalization
-- Convert external API responses into a clean internal format
+DATA DETAILS
+- Use Alpha Vantage OVERVIEW endpoint
+- Fetch data for oil-related companies (e.g. XOM, CVX, BP, SHEL, PTR)
+- Normalize the response into a clean internal format:
+  {
+    symbol,
+    companyName,
+    marketCap,
+    description,
+    sector,
+    industry,
+    lastUpdated
+  }
+- When clicking the map, it must show the informations about that country (data)
+UPDATE STRATEGY
+- Implement a scheduled job that refreshes data every 12 hours
+- Do not re-fetch data on every frontend request
+- If cache exists and is fresh, serve cached data
 
-Step 4 – Frontend integration
-- Replace static mock data with backend endpoint
+FRONTEND INTEGRATION
+- Expose a REST endpoint like /api/oil-data
+- Frontend consumes this endpoint
 - Handle loading and error states gracefully
 
 SECURITY
-- API keys must be stored in environment variables
-- Never commit secrets
+- Provide a .env.example file
+- Actual API key must be read from process.env
+- Do not commit secrets
 
-OUTPUT
-A working frontend consuming live oil data from a secure backend.
-
-DATA INTEGRATION
-- Use Alpha Vantage official API
-- Fetch company overview data (market cap, description)
-- Implement server-side caching to respect rate limits
-- Never expose API keys to frontend
-- Store keys in environment variables
-
-UPDATE STRATEGY
-- Refresh data at most once every 12 hours
+WORK STYLE
+- Work incrementally
+- Do not break existing frontend
+- Keep code readable and commented

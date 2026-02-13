@@ -8,6 +8,7 @@ This project implements a complete oil data pipeline with a React frontend consu
 - **Node.js + Express** server with CORS support
 - **Environment variables** for secure API key storage
 - **TradingEconomics API integration** for live oil data
+- **Alpha Vantage API integration** for company overview data
 - **Data normalization** into a unified format
 - **Scheduled updates** every 60 seconds
 - **Caching** with fallback to mock data
@@ -44,7 +45,7 @@ This project implements a complete oil data pipeline with a React frontend consu
 3. Create environment file:
    ```bash
    cp .env.example .env
-   # Edit .env with your TradingEconomics API key
+    # Edit .env with your TradingEconomics and Alpha Vantage API keys
    ```
 
 4. Start backend server:

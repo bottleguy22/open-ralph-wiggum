@@ -234,6 +234,37 @@ export default function App() {
                   </p>
                 </div>
 
+                {info.companyOverview && (
+                  <div style={{
+                    background: "white",
+                    padding: "20px",
+                    borderRadius: "12px",
+                    marginBottom: "20px",
+                    boxShadow: "0 2px 8px rgba(0,0,0,0.1)"
+                  }}>
+                    <h3 style={{ margin: "0 0 15px 0", color: "#06b6d4", fontSize: "16px" }}>
+                      📈 Company Details
+                    </h3>
+                    <div style={{ fontSize: "14px", color: "#475569" }}>
+                      <p style={{ margin: "0 0 8px 0" }}>
+                        <strong>Exchange:</strong> {info.companyOverview.Exchange} ({info.companyOverview.Symbol})
+                      </p>
+                      <p style={{ margin: "0 0 8px 0" }}>
+                        <strong>Sector:</strong> {info.companyOverview.Sector}
+                      </p>
+                      <p style={{ margin: "0 0 8px 0" }}>
+                        <strong>Industry:</strong> {info.companyOverview.Industry}
+                      </p>
+                      <p style={{ margin: "0 0 8px 0" }}>
+                        <strong>P/E Ratio:</strong> {info.companyOverview.PERatio}
+                      </p>
+                      <p style={{ margin: "0 0 8px 0" }}>
+                        <strong>Revenue (TTM):</strong> ${info.companyOverview.RevenueTTM ? (parseInt(info.companyOverview.RevenueTTM) / 1000000000).toFixed(1) : 'N/A'}B
+                      </p>
+                    </div>
+                  </div>
+                )}
+
                 <div style={{
                   background: "white",
                   padding: "20px",

@@ -84,3 +84,14 @@ backend/.env
 # Build artifacts
 bin/*
 !bin/ralph.js
+
+# Frontend build
+dist/
+
+# Compressed files
+*.zip
+*.rar
+*.7z
+
+# Windows junk
+nul
